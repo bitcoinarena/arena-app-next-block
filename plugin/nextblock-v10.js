@@ -15,5 +15,8 @@ export const GAME_ID_V10 = gameIdOf(MANIFEST_V10);
 const HOSTED = new URL('../hosted-v10/', import.meta.url);
 const hosted = JSON.parse(readFileSync(new URL('hosted.json', HOSTED), 'utf8'));
 /** What a launcher loads from this module (ARENA_APPS): version 9's registration under version 10's manifest, with its hosted client. */
-export const GAME = Object.freeze({ ...V9, manifest: MANIFEST_V10, gameId: GAME_ID_V10, clientUrls: [new URL('client.html', HOSTED).href],
+// its cores are version 9's, marked to run under the version-40 rules its manifest requires (arena-node plugins.js, kanban #4453): a copy of
+// each, since version 9's are handed frozen
+const CORES = new Map([...V9.cores].map(([hash, core]) => [hash, { ...core, v40: true }]));
+export const GAME = Object.freeze({ ...V9, cores: CORES, manifest: MANIFEST_V10, gameId: GAME_ID_V10, clientUrls: [new URL('client.html', HOSTED).href],
   assets: hosted.assets.map((a) => ({ url: new URL(a.file, HOSTED).href, type: a.type, hash: a.hash })) });
