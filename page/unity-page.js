@@ -102,7 +102,7 @@ const NB_NEXT = nbHost('arena-bal-split', 'after'), NB_WARN = nbHost('arena-lobb
     (function arenaBench() {
       const box = document.getElementById('arena-fps'), out = document.getElementById('arena-fps-bench');
       if (!box || !out) return;
-      // THE SHADOW MAP'S PARTS (the owner's iPhone 16 Pro, 2026-10-08: as built 31 fps, no shadows 60): cascades, map size, reach
+      // THE SHADOW MAP'S PARTS (the owner's phone, 2026-10-08: as built 31 fps, no shadows 60): cascades, map size, reach
       const MODES = [['as built', {}], ['1x px', { dpr: 1 }], ['no post', { post: 0 }], ['no shadows', { shadows: 0 }], ['no HDR', { hdr: 0 }],
         ['1 cascade', { cascades: 1 }], ['2 cascades', { cascades: 2 }], ['map 1024', { shadowres: 1024 }], ['reach 120 m', { shadowdist: 120 }],
         ['1 casc · 1024 · 120 m', { cascades: 1, shadowres: 1024, shadowdist: 120 }],
