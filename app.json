@@ -14,6 +14,13 @@
     "plugin/nextblock-v8.js",
     "plugin/nextblock-v9.js",
     "plugin/nextblock-v10.js",
-    "plugin/nextblock-v11.js"
+    "plugin/nextblock-v11.js",
+    "plugin/nextblock-v12.js",
+    "plugin/nextblock-v13.js",
+    "plugin/nextblock-v14.js",
+    "plugin/nextblock-v15.js",
+    "plugin/nextblock-v16.js",
+    "plugin/nextblock-v17.js",
+    "plugin/nextblock-v18.js"
   ]
 }
